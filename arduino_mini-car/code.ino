@@ -37,11 +37,6 @@ void moveBackward(int speed) {
   setMotorB(speed, false);
 }
 
-void turnLeft(int speed) {
-  setMotorA(speed, false);
-  setMotorB(speed, true);
-}
-
 void turnRight(int speed) {
   setMotorA(speed, true);
   setMotorB(speed, false);
@@ -70,14 +65,10 @@ void setup() {
 
   pinMode(trigPin, OUTPUT);
   pinMode(echoPin, INPUT);
-
-  Serial.begin(9600);
 }
 
 void loop() {
   long dist = readDistanceCM();
-  Serial.print("Distanta: ");
-  Serial.println(dist);
 
   if (dist > 20) {
     moveForward(180);
